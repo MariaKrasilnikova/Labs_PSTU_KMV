@@ -1,0 +1,54 @@
+#include <iostream>
+#include <fstream>
+#include <clocale>
+#include <string>
+using namespace std;
+
+int maxGL(const string& stroka)
+{
+    int count = 0;
+    string glasnye = "ауеёыоэияюЁУЕЭОАЫЯИЮ";
+    for(int i = 0; i < stroka.size(); i++)
+    {
+        if (glasnye.find(stroka[i]) != string::npos)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    ifstream input("file1.txt");
+    ofstream output("file2.txt");
+
+    int kol = 0;
+    string row;
+    int i = 0;
+    while(getline(input, row))
+    {
+        int GL = maxGL(row);
+        if(GL > kol)
+            kol = GL;
+        i++;
+    }
+    input.close();
+    ifstream filee("file1.txt");
+    
+    int line_number = 1;
+    string arr;
+    while(getline(filee, arr))
+    {
+        if (maxGL(arr) != kol)
+        output << arr << '\n';
+        else
+        cout << "Пропущена строка №" << line_number << '\n';
+        line_number++;
+    }
+
+    filee.close();
+    output.close();
+    return 0;
+}
